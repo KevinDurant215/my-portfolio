@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="466" viewBox="0 0 720 466" role="img" aria-label="New York city photography graphic">
+<defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#182c5c"/><stop offset=".57" stop-color="#4664a4"/><stop offset="1" stop-color="#e4a8ab"/></linearGradient><linearGradient id="sky2" x2="0" y2="1"><stop stop-color="#f2baac"/><stop offset="1" stop-color="#e1c0bd"/></linearGradient><clipPath id="cl"><rect x="104" y="65" width="510" height="339" rx="15"/></clipPath></defs>
+<rect width="720" height="466" fill="#c4d1f0"/><circle cx="610" cy="70" r="160" fill="#d4dcf3" opacity=".6"/><circle cx="93" cy="414" r="155" fill="#aec1e8" opacity=".6"/>
+<rect x="85" y="43" width="550" height="380" rx="20" fill="#f7f8ff" opacity=".65"/><rect x="104" y="65" width="510" height="339" rx="15" fill="url(#sky)"/>
+<g clip-path="url(#cl)"><rect x="104" y="296" width="510" height="108" fill="url(#sky2)" opacity=".9"/><circle cx="515" cy="147" r="49" fill="#fac8ac" opacity=".95"/>
+<path d="M104 293h32v-49h20v-52h22v75h24V152h34v47h18v-72h30v46h17v124h21v-76h16V111h31v98h23v-58h19v-38h10v-20h8v20h10v75h25v-24h31v-43h28v90h17v-62h27v48h25v94h23v-46h27v65h39v101H104Z" fill="#263957"/>
+<path d="M322 297h20V173h7v-45h5V93h4V61h4v32h5v35h7v45h20v124" fill="#1b2d4f"/><path d="M464 297v-94h22v-28h25v-23h16v48h22v97" fill="#283a5c"/><rect x="104" y="342" width="510" height="62" fill="#162c54" opacity=".75"/>
+<g fill="#fff0c6" opacity=".65"><path d="M162 217h5v9h-5zm0 21h5v9h-5zm52-45h5v9h-5zm0 22h5v9h-5zm55-40h5v9h-5zm0 24h5v9h-5zm55 30h5v9h-5zm82-66h5v9h-5zm0 24h5v9h-5zm68 61h5v9h-5zm45-20h5v9h-5zm46 35h5v9h-5z"/></g>
+<text x="130" y="105" fill="#fff" opacity=".85" font-family="Arial,sans-serif" font-size="13" letter-spacing="5">CAPTURE THE CITY</text><text x="129" y="371" fill="#fff" font-family="Arial,sans-serif" font-size="37" font-weight="700" letter-spacing="-1">NEW YORK.</text></g>
+<g transform="rotate(10 572 345)"><rect x="493" y="312" width="130" height="90" rx="8" fill="#fafcff" stroke="#e2e8fb" stroke-width="7"/><rect x="501" y="320" width="114" height="57" rx="3" fill="#6688bd"/><circle cx="586" cy="336" r="13" fill="#ffd5aa"/><path d="M503 366l36-33 26 20 19-12 31 26v10H503" fill="#2c4e77"/><path d="M524 389h65" stroke="#c2cbe3" stroke-width="3"/></g>
+</svg>

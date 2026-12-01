@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A student portfolio showcasing Kevin's web development projects and interests.">
+  <title>Kevin Yarramsetty | Portfolio</title>
+  <style>
+    /* A little styling to make the HTML portfolio easier to read. */
+    :root {
+      --navy: #172842;
+      --blue: #315fae;
+      --light-blue: #ecf3fe;
+      --background: #f5f7fb;
+      --white: #ffffff;
+      --text: #233247;
+      --muted: #58697e;
+      --border: #dee6f0;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--background);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--blue); }
+    a:focus-visible { outline: 3px solid #8cbbff; outline-offset: 4px; }
+    .container { width: min(1060px, calc(100% - 40px)); margin: 0 auto; }
+    .site-header { background: var(--white); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 19px 0; }
+    .site-name { text-decoration: none; color: var(--navy); font-size: 1.3rem; font-weight: 800; }
+    .site-name span { color: var(--blue); }
+    nav { display: flex; gap: 23px; flex-wrap: wrap; }
+    nav a { color: var(--text); text-decoration: none; font-size: .92rem; font-weight: bold; }
+    nav a:hover { color: var(--blue); text-decoration: underline; }
+
+    .hero { padding: 68px 0 72px; color: white; background: linear-gradient(115deg, #14283f, #284c82); }
+    .hero .eyebrow { margin: 0 0 10px; color: #b8d1f7; letter-spacing: 2px; font-size: .83rem; font-weight: bold; text-transform: uppercase; }
+    .hero h1 { font-size: clamp(2.25rem, 5vw, 3.6rem); letter-spacing: -1.5px; line-height: 1.15; margin: 0 0 15px; }
+    .hero p.intro { max-width: 660px; color: #e2eaf6; margin: 0 0 25px; font-size: 1.08rem; }
+    .hero-link { display: inline-block; background: white; border-radius: 7px; text-decoration: none; font-weight: bold; color: #204679; padding: 10px 19px; }
+    .hero-link:hover { background: #e9f2ff; }
+
+    main section { padding: 52px 0 6px; scroll-margin-top: 18px; }
+    h2 { color: var(--navy); font-size: 1.85rem; margin: 0 0 9px; }
+    .section-description { color: var(--muted); margin: 0 0 23px; }
+    .layout-table { width: 100%; border-spacing: 15px; margin: 0 -15px; table-layout: fixed; }
+    .layout-table td { vertical-align: top; background: var(--white); border: 1px solid var(--border); border-radius: 11px; padding: 22px; box-shadow: 0 5px 17px rgba(25, 55, 95, .04); }
+    .layout-table h3 { color: var(--navy); margin: 0 0 12px; font-size: 1.15rem; }
+    .layout-table p { margin: 0 0 11px; }
+    .layout-table p:last-child { margin-bottom: 0; }
+    ul { padding-left: 21px; margin: 9px 0 0; }
+    li { margin-bottom: 8px; }
+    li:last-child { margin-bottom: 0; }
+    .project-table td { padding: 0; overflow: hidden; }
+    .project-table img { display: block; width: 100%; height: 205px; object-fit: cover; background: var(--light-blue); }
+    .project-info { padding: 20px 22px 22px; }
+    .project-info p { color: var(--muted); }
+    .project-tag { display: inline-block; background: var(--light-blue); color: #23539c; border-radius: 20px; padding: 3px 10px; font-size: .79rem; font-weight: bold; margin: 5px 5px 0 0; }
+    .contact-panel { margin: 28px 0 55px; padding: 33px; text-align: center; background: var(--navy); color: white; border-radius: 12px; }
+    .contact-panel h2 { color: white; }
+    .contact-panel p { color: #dce7f9; }
+    .email-link { display: inline-block; margin-top: 3px; padding: 10px 18px; border-radius: 7px; background: white; color: #214b83; text-decoration: none; font-weight: bold; overflow-wrap: anywhere; }
+    .email-link:hover { background: #edf4ff; }
+    footer { border-top: 1px solid var(--border); background: white; text-align: center; color: var(--muted); padding: 20px 0; font-size: .92rem; }
+    footer p { margin: 4px 0; }
+
+    @media (max-width: 720px) {
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      nav { gap: 10px 19px; }
+      .hero { padding: 47px 0 50px; }
+      main section { padding-top: 40px; }
+      .layout-table, .layout-table tbody, .layout-table tr, .layout-table td { display: block; width: 100%; }
+      .layout-table { margin: 0; border-spacing: 0; }
+      .layout-table td { margin-bottom: 15px; }
+      .project-table img { height: auto; aspect-ratio: 16 / 9; }
+      .contact-panel { padding: 25px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <a href="#home" class="site-name">Kevin<span>.</span> Portfolio</a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <p class="eyebrow">Computer Science Student</p>
+      <h1>Hi, I'm Kevin.</h1>
+      <p class="intro">I enjoy learning how websites work, building creative projects, and improving my programming skills one project at a time.</p>
+      <a class="hero-link" href="#projects">View My Projects</a>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="about">
+      <h2>A Little About Me</h2>
+      <p class="section-description">A quick introduction to my interests, schoolwork, and goals.</p>
+      <table class="layout-table" aria-label="About me and portfolio overview">
+        <tr>
+          <td>
+            <h3>About Me</h3>
+            <p>I'm a computer science student who enjoys coding, web design, photography, and technology.</p>
+            <p>I like creating projects that let me combine problem-solving with creativity.</p>
+          </td>
+          <td>
+            <h3>Portfolio Highlights</h3>
+            <ul>
+              <li>NYC photography website</li>
+              <li>Music store webpage</li>
+              <li>Food delivery website</li>
+              <li>HTML project gallery</li>
+            </ul>
+          </td>
+          <td>
+            <h3>Education &amp; Goals</h3>
+            <p><strong>Mercer County Community College</strong></p>
+            <p>Computer science coursework</p>
+            <p>My goal is to build stronger programming skills and create useful, easy-to-navigate websites.</p>
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="projects">
+      <h2>My Projects</h2>
+      <p class="section-description">Here are some of the website projects I've worked on in class.</p>
+      <table class="layout-table project-table" aria-label="Featured web development projects">
+        <tr>
+          <td>
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsbHVzdHJhdGVkIE5ldyBZb3JrIHNreWxpbmUgYXQgZHVzayI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzOTJiODciLz48c3RvcCBvZmZzZXQ9Ii41NiIgc3RvcC1jb2xvcj0iI2IwNjdhNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YwYWM4NyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ4MCIgZmlsbD0idXJsKCNza3kpIi8+PGNpcmNsZSBjeD0iNjEwIiBjeT0iMTI2IiByPSI2NiIgZmlsbD0iI2ZmZDdhMSIgb3BhY2l0eT0iLjg1Ii8+CjxwYXRoIGQ9Ik0wIDM3N2g4MDB2MTAzSDB6IiBmaWxsPSIjMWMyNDUxIi8+CjxnIGZpbGw9IiMyMjI0NTIiPjxwYXRoIGQ9Ik0yMiAxOTVoODZ2MjQwSDIyek0xMzAgMjY0aDc3djE3MWgtNzd6TTIyNSAxNjhoODZ2MjY3aC04NnpNMzM3IDIyNGg5NXYyMTFoLTk1ek00NjAgMTIzaDc0djMxMmgtNzR6TTU1NSAyMDdoMTA0djIyOEg1NTV6TTY4NCAxNDhoODl2Mjg3aC04OXoiLz48cGF0aCBkPSJNMjU1IDE2OGwxMy0zNWgxNGwxMiAzNXpNNDg3IDEyM2wxMS00OSAxMiA0OXpNNzA3IDE0OGwyMS01OSAyMSA1OXoiLz48L2c+CjxnIGZpbGw9IiNmOWNiOWIiIG9wYWNpdHk9Ii43Ij48cGF0aCBkPSJNNDcgMjI0aDEwdjE5SDQ3ek03MiAyMjRoMTB2MTlINzJ6TTQ3IDI2MmgxMHYxOUg0N3pNNzIgMjYyaDEwdjE5SDcyek0xNTUgMjk2aDEwdjE5aC0xMHpNMTc3IDI5NmgxMHYxOWgtMTB6TTI1MyAyMDJoMTB2MTloLTEwek0yNzYgMjAyaDEwdjE5aC0xMHpNMzYxIDI1N2gxMnYxOWgtMTJ6TTM5OCAyNTdoMTJ2MTloLTEyek00ODAgMTcxaDEydjIwaC0xMnpNNTA0IDE3MWgxMnYyMGgtMTJ6TTU4NCAyNDloMTN2MThoLTEzek02MTMgMjQ5aDEzdjE4aC0xM3pNNzA5IDE5NGgxMXYyMGgtMTF6TTczOCAxOTRoMTF2MjBoLTExeiIvPjwvZz4KPHBhdGggZD0iTTAgNDIzUTE5MCA0MDUgMzgwIDQyMFQ4MDAgNDEydjY4SDB6IiBmaWxsPSIjMTUxZDQzIi8+Cjwvc3ZnPg==" alt="Illustrated New York City skyline at sunset">
+            <div class="project-info">
+              <h3>NYC Photography Website</h3>
+              <p>A photo gallery inspired by New York City, with images and captions.</p>
+              <span class="project-tag">HTML</span><span class="project-tag">Images</span>
+            </div>
+          </td>
+          <td>
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsbHVzdHJhdGlvbiBvZiB2aW55bCBtdXNpYyByZWNvcmQgYW5kIGhlYWRwaG9uZXMiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwYzM4NTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMzc3N2EiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0ODAiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMzgyIiBjeT0iMjM4IiByPSIxODUiIGZpbGw9IiMxMjI0M2IiIHN0cm9rZT0iI2M0ZDhkZSIgc3Ryb2tlLXdpZHRoPSIxMiIvPjxjaXJjbGUgY3g9IjM4MiIgY3k9IjIzOCIgcj0iMTU2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzODUzNjgiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjM4MiIgY3k9IjIzOCIgcj0iMTI5IiBmaWxsPSJub25lIiBzdHJva2U9IiMzODUzNjgiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjM4MiIgY3k9IjIzOCIgcj0iMTAzIiBmaWxsPSJub25lIiBzdHJva2U9IiMzODUzNjgiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjM4MiIgY3k9IjIzOCIgcj0iNzEiIGZpbGw9IiNlYWE3NmQiLz48Y2lyY2xlIGN4PSIzODIiIGN5PSIyMzgiIHI9IjE3IiBmaWxsPSIjMGUyZTQ3Ii8+CjxwYXRoIGQ9Ik01NzYgMTM5di02OGw3Mi0xN3Y3MCIgc3Ryb2tlPSIjZDRlOGU2IiBzdHJva2Utd2lkdGg9IjEwIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZWxsaXBzZSBjeD0iNTYxIiBjeT0iMTQ5IiByeD0iMjUiIHJ5PSIxNCIgZmlsbD0iI2Q0ZThlNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTE4IDU2MSAxNDkpIi8+PGVsbGlwc2UgY3g9IjYzNCIgY3k9IjEzNSIgcng9IjI1IiByeT0iMTQiIGZpbGw9IiNkNGU4ZTYiIHRyYW5zZm9ybT0icm90YXRlKC0xOCA2MzQgMTM1KSIvPgo8cGF0aCBkPSJNMTI1IDM0MnYtNjJsNjEtMTV2NjUiIHN0cm9rZT0iI2U3ZDhhYSIgc3Ryb2tlLXdpZHRoPSI5IiBmaWxsPSJub25lIi8+PGVsbGlwc2UgY3g9IjExMyIgY3k9IjM0OSIgcng9IjI0IiByeT0iMTMiIGZpbGw9IiNlN2Q4YWEiIHRyYW5zZm9ybT0icm90YXRlKC0xNiAxMTMgMzQ5KSIvPjxlbGxpcHNlIGN4PSIxNzIiIGN5PSIzMzgiIHJ4PSIyMyIgcnk9IjEzIiBmaWxsPSIjZTdkOGFhIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTYgMTcyIDMzOCkiLz4KPC9zdmc+" alt="Illustration of a vinyl record and music notes">
+            <div class="project-info">
+              <h3>Music Store Website</h3>
+              <p>An online music store concept with sections for products and music categories.</p>
+              <span class="project-tag">HTML</span><span class="project-tag">Layout</span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsbHVzdHJhdGVkIGZvb2QgZGVsaXZlcnkgYmFnIGFuZCB0YWtlb3V0IG1lYWwiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlOTdlNTkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNGJiNzMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ4MCIgZmlsbD0idXJsKCNiZykiLz4KPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjQxNiIgcng9IjI4NiIgcnk9IjI3IiBmaWxsPSIjOGY1NTRkIiBvcGFjaXR5PSIuMTciLz4KPHBhdGggZD0iTTE2NSAxNjBoMjE1bDI5IDI1MEgxNDB6IiBmaWxsPSIjZmZmMWQ3Ii8+PHBhdGggZD0iTTIyMCAxNzh2LTQwYTQ4IDQ4IDAgMDE5NiAwdjQwIiBzdHJva2U9IiM4NjRkM2MiIHN0cm9rZS13aWR0aD0iMTYiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIyNzMiIGN5PSIyNzYiIHI9IjUzIiBmaWxsPSIjZWM4NjYwIi8+PHBhdGggZD0iTTI0MCAyNzZoNjZNMjczIDI0M3Y2NiIgc3Ryb2tlPSIjZmZmNGU1IiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTQ0OCAyOTBoMjE1bC0yNSAxMTZINDczeiIgZmlsbD0iIzNiNjg3MCIvPjxlbGxpcHNlIGN4PSI1NTYiIGN5PSIyOTIiIHJ4PSIxMjIiIHJ5PSIzNiIgZmlsbD0iI2Y4ZTVjYiIvPjxlbGxpcHNlIGN4PSI1NTYiIGN5PSIyOTAiIHJ4PSIxMDMiIHJ5PSIyNiIgZmlsbD0iIzg4YWY2OSIvPgo8cGF0aCBkPSJNNTA1IDI4NXEzMC00NCA2MC0zdDU3LTUiIHN0cm9rZT0iI2Y1ZDM5NSIgc3Ryb2tlLXdpZHRoPSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTQ5MiAyODJxMTgtMzIgNDYtMTh0NTQtMTUiIHN0cm9rZT0iI2UxNjk0OCIgc3Ryb2tlLXdpZHRoPSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik01NTUgMjIwcS0xOS0yNiAwLTUyTTYwMCAyMTNxLTE1LTIyIDMtNDciIHN0cm9rZT0iI2ZmZjBkMCIgc3Ryb2tlLXdpZHRoPSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==" alt="Illustration of a takeout meal and food bag">
+            <div class="project-info">
+              <h3>Food Delivery Website</h3>
+              <p>A food-themed webpage with a menu layout and an order-style form.</p>
+              <span class="project-tag">Forms</span><span class="project-tag">HTML</span>
+            </div>
+          </td>
+          <td>
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsbHVzdHJhdGlvbiBvZiB3ZWIgcHJvamVjdCB0aWxlcyBpbiBhIGJyb3dzZXIgd2luZG93Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNGI0YTliIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2I3Y2QzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0ODAiIGZpbGw9InVybCgjYmcpIi8+CjxyZWN0IHg9IjEwNSIgeT0iNzMiIHdpZHRoPSI1OTAiIGhlaWdodD0iMzQ4IiByeD0iMjIiIGZpbGw9IiNlZGYxZmQiLz48cGF0aCBkPSJNMTA1IDk1cTAtMjIgMjItMjJoNTQ2cTIyIDAgMjIgMjJ2NDJIMTA1eiIgZmlsbD0iI2Q1ZGRmMyIvPjxjaXJjbGUgY3g9IjEzNyIgY3k9IjEwNSIgcj0iOSIgZmlsbD0iI2U4ODc4YiIvPjxjaXJjbGUgY3g9IjE2NSIgY3k9IjEwNSIgcj0iOSIgZmlsbD0iI2U4YzA3MSIvPjxjaXJjbGUgY3g9IjE5MyIgY3k9IjEwNSIgcj0iOSIgZmlsbD0iIzg4YzVhYyIvPgo8cmVjdCB4PSIxNDEiIHk9IjE3MCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMSIgZmlsbD0iIzhiYzRjYSIvPjxwYXRoIGQ9Ik0xNTUgMjQ0bDQ3LTUyIDI3IDMwIDI1LTI0IDIzIDQ2eiIgZmlsbD0iIzQ2N2U5OSIvPgo8cmVjdCB4PSIzMjUiIHk9IjE3MCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMSIgZmlsbD0iI2VmYjE4ZiIvPjxjaXJjbGUgY3g9IjM5OCIgY3k9IjIxNCIgcj0iMjciIGZpbGw9IiNmZmYyZGMiLz4KPHJlY3QgeD0iNTA5IiB5PSIxNzAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTAwIiByeD0iMTEiIGZpbGw9IiNhOWEwZDkiLz48cmVjdCB4PSI1MzYiIHk9IjE5NCIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjUwIiByeD0iNSIgZmlsbD0iIzY2NThiMCIvPgo8ZyBmaWxsPSIjYTZiNGNjIj48cmVjdCB4PSIxNDciIHk9IjI4OCIgd2lkdGg9IjEyNiIgaGVpZ2h0PSIxMCIgcng9IjUiLz48cmVjdCB4PSIxNDciIHk9IjMwNyIgd2lkdGg9IjkzIiBoZWlnaHQ9IjgiIHJ4PSI0Ii8+PHJlY3QgeD0iMzMyIiB5PSIyODgiIHdpZHRoPSIxMjYiIGhlaWdodD0iMTAiIHJ4PSI1Ii8+PHJlY3QgeD0iMzMyIiB5PSIzMDciIHdpZHRoPSI5MyIgaGVpZ2h0PSI4IiByeD0iNCIvPjxyZWN0IHg9IjUxNiIgeT0iMjg4IiB3aWR0aD0iMTI2IiBoZWlnaHQ9IjEwIiByeD0iNSIvPjxyZWN0IHg9IjUxNiIgeT0iMzA3IiB3aWR0aD0iOTMiIGhlaWdodD0iOCIgcng9IjQiLz48L2c+CjxwYXRoIGQ9Ik0xNDMgMzU4aDUxNCIgc3Ryb2tlPSIjYzhkM2U3IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIxNDUiIHk9IjM3MyIgd2lkdGg9IjE0NSIgaGVpZ2h0PSIxNyIgcng9IjgiIGZpbGw9IiM3OTdhYzAiLz4KPC9zdmc+" alt="Illustration of web project tiles displayed in a browser">
+            <div class="project-info">
+              <h3>HTML Project Gallery</h3>
+              <p>A collection of class projects displayed with a title and image for each one.</p>
+              <span class="project-tag">HTML</span><span class="project-tag">CSS</span>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="skills">
+      <h2>Skills &amp; Interests</h2>
+      <p class="section-description">Things I've practiced and topics I'm excited to learn more about.</p>
+      <table class="layout-table" aria-label="Skills and interests">
+        <tr>
+          <td>
+            <h3>Technical Skills</h3>
+            <ul><li>HTML &amp; CSS</li><li>Python</li><li>Basic MATLAB</li></ul>
+          </td>
+          <td>
+            <h3>Currently Learning</h3>
+            <ul><li>Website layouts</li><li>Responsive design</li><li>Programming logic</li></ul>
+          </td>
+          <td>
+            <h3>My Interests</h3>
+            <ul><li>Photography</li><li>Technology</li><li>Fitness</li></ul>
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="contact">
+      <div class="contact-panel">
+        <h2>Get in Touch</h2>
+        <p>Thanks for visiting my portfolio! You can reach me using the email below.</p>
+        <a class="email-link" href="mailto:21kevinado@gmail.com">21kevinado@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Kevin Yarramsetty. Built with HTML &amp; CSS.</p>
+      <p><a href="#home">Back to Top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
