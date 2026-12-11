@@ -25,3 +25,4 @@ LATEST UPDATES
 - The original emoji illustrations are used only as offline fallback images.
 
 Latest update: Added expanded Technical Skills and Personal Skillset cards to the homepage.
+ 
